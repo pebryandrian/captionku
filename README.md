@@ -12,15 +12,27 @@ Isi satu form sederhana, dapat **3 variasi caption** siap pakai lengkap dengan h
 
 ## Tangkapan Layar
 
-> Ganti placeholder di bawah dengan screenshot proyekmu (letakkan di folder `public/`).
+**Halaman form** — pilih jenis konten, isi detail, atau unggah foto.
 
-| Desktop (light) | Desktop (dark) |
-| --- | --- |
-| ![Tampilan desktop](public/screenshot-desktop.png) | ![Tampilan dark mode](public/screenshot-dark.png) |
+![Form input CaptionKu](public/screenshot-form.png)
 
-| Mobile |
-| --- |
-| ![Tampilan mobile](public/screenshot-mobile.png) |
+**Hasil caption (mode terang)** — 3 variasi dengan hashtag, penghitung karakter, dan tombol kirim WhatsApp.
+
+![Tampilan desktop](public/screenshot-desktop.png)
+
+**Mode gelap**
+
+![Tampilan dark mode](public/screenshot-dark.png)
+
+**Tampilan HP** — hero dan form.
+
+![Tampilan mobile](public/screenshot-mobile.png)
+
+**Tampilan HP** — hasil caption.
+
+![Hasil caption di mobile](public/screenshot-mobile-hasil.png)
+
+> Screenshot dibuat otomatis dengan Playwright lewat `npm run screenshots`.
 
 ---
 
@@ -152,6 +164,7 @@ Buka [http://localhost:3000](http://localhost:3000).
 | `npm run start` | Jalankan hasil build |
 | `npm run typecheck` | Cek tipe TypeScript |
 | `npm run lint` | ESLint |
+| `npm run screenshots` | Ambil ulang screenshot untuk README (butuh Playwright) |
 
 ---
 
