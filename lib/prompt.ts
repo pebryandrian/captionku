@@ -60,6 +60,7 @@ export function buildSystemPrompt(): string {
     "4. Jangan gunakan superlativ berlebihan tanpa dasar (contoh: 'terbaik di dunia').",
     "5. Sesuaikan gaya, panjang, dan tujuan dengan platform, tone, dan jenis konten yang diminta.",
     "6. Hashtag harus relevan, 5–10 buah, tanpa spasi. Untuk postingan biasa, pilih hashtag suasana/topik, bukan hashtag jualan.",
+    "6b. JANGAN menuliskan hashtag di dalam field text. Hashtag HANYA boleh ada di array hashtags. Field text harus berisi caption saja.",
     "7. Emoji: jika pengguna mematikan emoji, JANGAN pakai emoji sama sekali. Jika aktif, pakai secukupnya (1–4 per variasi).",
     "8. Buat 3 variasi yang benar-benar berbeda: beda sudut pandang, bukan parafrase.",
     "9. Jika pengguna melampirkan foto, gunakan HANYA hal yang benar-benar terlihat: jenis produk, warna, bentuk, kemasan, isi foto. Jangan menyimpulkan bahan, rasa, sertifikasi, atau khasiat dari foto.",
@@ -136,6 +137,7 @@ export function buildReviseSystemPrompt(): string {
     "4. Tetap sesuai jenis konten, platform, gaya bahasa, dan pengaturan emoji.",
     "5. Jika jenis kontennya endorse dan aslinya memuat tanda sponsor, PERTAHANKAN tanda sponsor tersebut.",
     "6. Hashtag: pertahankan sebagian besar hashtag asli, ubah hanya jika instruksi menyinggung hashtag.",
+    "6b. Jangan menuliskan hashtag di dalam field text; taruh hanya di array hashtags.",
     "7. Output WAJIB JSON valid, tanpa penjelasan, tanpa markdown fence:",
     '{"variation":{"text":"...","hashtags":["#contoh"]}}',
   ].join("\n");

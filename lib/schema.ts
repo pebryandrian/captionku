@@ -70,8 +70,42 @@ const hashtagsSchema = z
       .map((t) => (t.startsWith("#") ? t : `#${t}`)),
   );
 
+/**
+ * AI kadang menaruh hashtag di akhir caption sekaligus di array hashtags.
+ * Buang baris yang isinya murni hashtag, lalu buang ekor hashtag pada baris terakhir.
+ */
+function stripInlineHashtags(raw: string): string {
+  const lines = raw.split("\n");
+  const kept = lines.filter((line) => {
+    const trimmed = line.trim();
+    if (!trimmed) return true;
+    // Baris dianggap "deretan hashtag" bila semua katanya diawali '#'.
+    const words = trimmed.split(/\s+/);
+    return !words.every((word) => word.startsWith("#"));
+  });
+
+  // Buang deretan hashtag di ujung baris terakhir, mis. "Yuk order! #kopi #promo".
+  for (let i = kept.length - 1; i >= 0; i--) {
+    const line = kept[i];
+    if (!line.trim()) continue;
+    const stripped = line.replace(/(\s*#[^\s#]+)+\s*$/, "").trimEnd();
+    if (stripped !== line.trimEnd()) {
+      // Hanya ubah bila masih ada kalimat tersisa.
+      if (stripped.length > 0) kept[i] = stripped;
+    }
+    break;
+  }
+
+  const cleaned = kept.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return cleaned.length >= 10 ? cleaned : raw.trim();
+}
+
 export const variationSchema = z.object({
-  text: z.string().trim().min(10, "Teks variasi terlalu pendek."),
+  text: z
+    .string()
+    .trim()
+    .min(10, "Teks variasi terlalu pendek.")
+    .transform(stripInlineHashtags),
   hashtags: hashtagsSchema,
 });
 
