@@ -5,6 +5,9 @@ Isi satu form sederhana, dapat **3 variasi caption** siap pakai lengkap dengan h
 
 > Proyek portofolio. Ditenagai **Google Gemini** dengan system prompt yang menahan AI dari mengarang klaim palsu.
 
+**🔗 Demo langsung:** https://captionku-one.vercel.app
+**📦 Repositori:** https://github.com/pebryandrian/captionku
+
 ---
 
 ## Tangkapan Layar
