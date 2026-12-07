@@ -5,7 +5,7 @@ export function Footer() {
         <p>
           Dibuat dengan ❤️ untuk UMKM Indonesia oleh{" "}
           <a
-            href="https://github.com/username-kamu"
+            href="https://github.com/pebryandrian"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-stone-700 underline-offset-4 hover:underline dark:text-stone-200"
@@ -16,7 +16,7 @@ export function Footer() {
         </p>
         <nav aria-label="Tautan footer" className="flex items-center gap-4">
           <a
-            href="https://github.com/username-kamu/captionku"
+            href="https://github.com/pebryandrian/captionku"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 hover:text-stone-800 dark:hover:text-stone-200"

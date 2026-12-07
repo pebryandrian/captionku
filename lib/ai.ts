@@ -114,7 +114,8 @@ async function callOnce(
     systemInstruction: systemPrompt,
     generationConfig: {
       temperature: 0.9,
-      maxOutputTokens: 2048,
+      // 4096 memberi ruang agar JSON 3 variasi tidak terpotong (penyebab parse gagal).
+      maxOutputTokens: 4096,
       responseMimeType: "application/json",
     },
   });
